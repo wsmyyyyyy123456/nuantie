@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>暖贴</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd3c7,#35101d);--ink:light-dark(#45122a,#ffe6de);--soft:light-dark(#7d4356,#dcaeb0);--card:light-dark(#fff7f4,#4a1a2a);--hot:light-dark(#d83a26,#ff8a72);--btn:#c9301e;--line:light-dark(#f0b8aa,#74394a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+section,header,footer{max-width:1080px;margin:auto;padding:22px max(16px,3vw)}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.1;margin:0;font-weight:900}h2{font-size:28px;line-height:1.2;margin:0 0 12px;font-weight:900}h3{margin:0;font-size:18px}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:8px 14px;max-width:100%}
+button{cursor:pointer}button.go{background:var(--btn);color:#fff;border-color:var(--btn);font-weight:700}[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}label{display:grid;gap:4px;font-size:15px}input,select,textarea{width:100%;font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.box{background:var(--card);border-radius:20px;padding:18px}.s{color:var(--soft);font-size:14px}a{color:var(--hot)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center;padding-top:30px}
+.bag{position:relative;max-width:340px;margin:auto;width:100%}.bag svg{display:block;width:100%}
+.bag div{position:absolute;inset:39% 14% 12%;display:grid;place-content:center;text-align:center;color:#fff;line-height:1.2}
+#big{font-size:clamp(54px,9vw,84px);font-weight:900;line-height:1}#cap{font-size:17px;font-weight:700}
+#do{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}#do label{display:flex;gap:10px;align-items:flex-start;font-size:16px;background:var(--card);border-radius:14px;padding:10px 14px}#do input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:#c9301e}
+#line{margin:12px 0}
+@media(max-width:700px){.top{grid-template-columns:minmax(0,1fr)}.bag{max-width:230px}}
+</style>
+<style>.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-bottom:0}#tell{margin-top:12px}#tell:empty,#old:empty{display:none}</style>
+<section class="bar"><p class="s" id="who" role="status">内容存在这台设备上，用下面的按钮发给对方。</p><div class="row" id="role"></div></section>
+<header class="top">
+<div class="bag"><svg viewBox="0 0 300 390" aria-hidden="true"><ellipse cx="150" cy="374" rx="112" ry="12" fill="#45122a" opacity=".16"/><rect x="122" y="6" width="56" height="30" rx="9" fill="#45122a"/><path d="M116 34h68v38c0 20 18 26 44 32 34 8 48 26 48 60v148c0 40-22 60-60 60H84c-38 0-60-20-60-60V164c0-34 14-52 48-60 26-6 44-12 44-32z" fill="#d83a26"/><path d="M228 104c34 8 48 26 48 60v148c0 40-22 60-60 60h-34c42-6 58-28 58-66V170c0-32-4-52-12-66z" fill="#a92516"/><path d="M50 300V168c0-20 8-30 26-36" fill="none" stroke="#ff9a85" stroke-width="9" stroke-linecap="round"/><path d="M112 58h76" stroke="#ffd3c7" stroke-width="12" stroke-linecap="round"/><path d="M184 60l26 34M184 60l4 44" stroke="#ffd3c7" stroke-width="10" stroke-linecap="round"/></svg><div><span id="big">暖</span><span id="cap">今天能做什么</span></div></div>
+<div><h1>暖贴</h1><p id="ph" class="s" style="font-size:16px;margin:8px 0"></p>
+<div class="row" id="phs"></div><div id="tell" class="box"></div><ul id="do"></ul>
+<div class="box" id="line"><p id="msg"></p><div class="row" style="margin-top:8px"><button id="cp">复制这句话</button><button id="nx">换一句</button></div></div></div>
+</header>
+<style>.warn{background:var(--btn);color:#fff}.warn section{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px 34px}.warn ul{margin:6px 0 0;padding-left:1.2em}.warn h2{font-size:22px;margin:0}</style>
+<div class="warn"><section><div><h2>马上去医院</h2><ul><li>突然剧痛，或疼到晕倒</li><li>腹痛加发烧</li><li>可能怀孕时腹痛或出血</li><li>很快湿透卫生巾，并且头晕、心慌</li></ul></div><div><h2>约一次妇科</h2><ul><li>疼得一次比一次重，或近来才开始疼</li><li>经量很多、有大血块，或非经期出血</li><li>性生活、排尿、排便时也疼</li><li>用了止痛药仍影响上班上学</li></ul></div></section></div>
+<style>.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end}</style>
+<section id="in" hidden><div class="box"><h3>对方发来一份更新</h3><p id="inn" style="margin:6px 0 10px"></p><div class="row"><button class="go" id="mg">合并进来</button><button id="nomg">先不要</button></div></div></section><section id="old" hidden></section>
+<section><h2>和对方同步</h2><div class="box" style="display:grid;gap:10px"><p>填完点一下，把链接发给对方。对方打开后点“合并进来”，两边就一样了。两边都改过时，同一项以较新的为准。</p><div class="row"><button class="go" id="mk">复制同步链接</button></div><p class="s" id="mks" role="status">链接里就有你们填的内容，拿到链接的人都能看，只发给对方，不要发群里。</p><details><summary>链接点不开时，粘贴对方发来的整条链接</summary><label for="pc" style="margin-top:8px">同步链接<textarea id="pc" rows="3"></textarea></label><button type="button" id="pg" style="margin-top:8px">读取</button></details></div></section><section><h2 id="h2s">她的日期和喜好</h2><form id="fs" class="box"><p class="s" style="margin-bottom:10px"><span id="tip"></span>预测只是估算，不能用来避孕。</p><div class="set">
+<label for="last">上次开始那天<input type="date" id="last"></label><label for="cyc">两次开始相隔天数<input type="number" id="cyc" min="20" max="45" value="28" inputmode="numeric"></label>
+<label for="pref"><span id="lpref">她疼的时候希望</span><select id="pref"><option value="ask">还没问过她</option><option value="gift">有人送东西</option><option value="with">有人陪</option><option value="alone">自己安静待着</option></select></label>
+<div class="row"><button class="go">保存</button><button type="button" id="ics" hidden>下载日历提醒</button></div></div><p class="s" id="st" role="status" style="margin-top:8px"></p></form></section>
+<style>#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:14px}#cards .box{display:flex;flex-direction:column;gap:8px}#cards .row{margin-top:auto}#cards button{padding:6px 12px}.lv{font-size:14px;font-weight:700;border-radius:8px;padding:2px 9px;align-self:flex-start;border:2px solid currentColor}.ok{background:var(--ink);color:var(--card);border-color:var(--ink)}.bad{background:var(--btn);color:#fff;border-color:var(--btn)}.ask{color:var(--hot)}.weak,.new{color:var(--soft)}</style>
+<section><h2>把看到的方法收进来</h2><form id="fa" class="box" style="display:grid;gap:12px"><label for="txt">粘贴小红书笔记的文字<textarea id="txt" rows="4" maxlength="3000" placeholder="例如：月经前三天开始用热水袋敷小腹，每次20分钟"></textarea></label><div id="chk" class="s" role="status">粘贴后会按关键词提示可信度。</div>
+<div class="set"><label for="nm">一句话记住它<input id="nm" maxlength="40" placeholder="例如：热水袋敷小腹"></label><label for="url">笔记链接，可不填<input id="url" maxlength="500" inputmode="url"></label><label for="wh">什么时候用<select id="wh"><option value="pain">正在疼</option><option value="soon">来之前几天</option><option value="day">平时</option></select></label><button class="go">收进方法卡</button></div></form></section>
+<section><h2>方法卡</h2><div class="row" id="fl"></div><div id="cards"></div></section>
+<style>#logs{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}#logs li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:8px}#logs i{display:block;height:12px;border-radius:6px;background:var(--hot)}</style>
+<section><h2>每次疼的记录</h2><form id="fl2" class="box"><div class="set"><label for="ld">日期<input type="date" id="ld"></label><label for="lp">疼痛程度，由会疼的人打分<select id="lp"></select></label><label for="lu">用了什么<input id="lu" maxlength="80" placeholder="热水袋、止痛药"></label><label for="ln">结果怎样<input id="ln" maxlength="120" placeholder="半小时后好些"></label><button class="go">记下来</button></div><ul id="logs"></ul><div class="row" style="margin-top:10px"><button type="button" id="cl" hidden>复制全部记录，看医生时用</button><button type="button" id="sum">复制一份概况，发微信用</button></div></form></section>
+<footer class="s"><p>可信度依据：<a href="https://www.aafp.org/pubs/afp/issues/2021/0800/p164.html">美国家庭医生杂志2021年痛经综述</a>、<a href="https://www.aafp.org/pubs/afp/issues/2012/0215/p386.html">2012年临床证据手册</a>、<a href="https://www.mayoclinic.org/zh-hans/diseases-conditions/menstrual-cramps/diagnosis-treatment/drc-20374944">妙佑医疗国际痛经页面</a>。关键词提示只是粗筛，不能代替医生或药师。</p><p id="where" style="margin-top:8px"></p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const LV={ok:'有研究支持',weak:'证据不足',ask:'先问医生',bad:'别试',new:'还没核对'};
+const BASE=[
+['heat','热水袋或暖贴敷小腹','ok','pain','有小型试验显示，约39℃的热敷可能和布洛芬一样止痛。','隔着衣服用，睡觉时拿开，防低温烫伤。'],
+['nsaid','布洛芬一类的止痛药','ok','pain','原发性痛经的首选药。刚有感觉时就吃，比硬扛到很疼再吃效果好。','随餐吃，按说明书的量。有胃溃疡、肾病、哮喘、止痛药过敏，正在用抗凝药，或可能怀孕，先问医生。不要和别的止痛药叠着吃。'],
+['press','自己按压穴位','ok','pain','三阴交在脚内踝上方约四指宽处。头三天每天三次，每条腿按2到5分钟，多半要坚持几个周期。','力度以酸胀为限。可能怀孕时先别按。'],
+['tens','经皮电刺激仪','ok','pain','贴片发出微弱电流，高频模式有止痛证据。','选正规医疗器械。装了心脏起搏器或可能怀孕的不要用。'],
+['move','平时规律运动','ok','day','每次45到60分钟，每周至少三次，可能减轻疼痛，强度高低关系不大。','疼的时候不用勉强。'],
+['ginger','姜','weak','pain','有研究提示头三四天吃姜粉可能有用，姜茶的量不好对应，喜欢就喝。红糖没有查到依据。','胃不舒服或在用抗凝药的先问医生。不要代替止痛药。'],
+['vit','维生素、鱼油等补充剂','weak','day','有些小研究说可能有用，证据还不足以推荐。','和别的药一起吃之前问药师。'],
+['herb','中药方、益母草、艾灸','ask','day','已有研究质量不高，配方也不统一，说不准有没有用。','不要照着笔记自己买来吃，让中医师当面看。'],
+['pill','短效避孕药等激素治疗','ask','day','医生常用的办法之一，对止痛药效果不好的人可能合适。','处方药，要由医生评估能不能用。']
+].map(a=>({id:a[0],name:a[1],lv:a[2],wh:a[3],txt:a[4],care:a[5]}));
+const KW=[['bad',/酒精|放血|催吐|断食|绝食|加倍吃|双倍|大剂量|白酒|喝酒|红酒/,'提到了酒精、断食、放血或加量用药，有风险，别照做'],['ask',/中药|方子|药方|汤药|益母草|当归|艾灸|艾叶|针灸|拔罐|刮痧|避孕药|激素|黄体酮|膏药|暖宫丸/,'提到了中药、艾灸、针灸或激素类，先问医生'],['weak',/红糖|姜|维生素|鱼油|茴香|镁|泡脚|忌口|喝冰|吃冰/,'提到了饮食或补充剂，证据不足'],['ok',/热敷|热水袋|暖宝宝|暖贴|热水澡|加热垫/,'热敷有研究支持，注意低温烫伤'],['ok',/布洛芬|芬必得|萘普生|止痛药/,'止痛药有研究支持，但不是人人能吃，按说明书用'],['ok',/运动|瑜伽|拉伸|散步|跑步/,'规律运动有研究支持'],['ok',/穴位|按压|三阴交/,'穴位按压有研究支持']];
+const judge=t=>{const m=KW.filter(k=>k[1].test(t));return {lv:m[0]?.[0]||'new',why:m.map(k=>k[2])}};
+const PH={day:['平时','离下次还早，做点长期有用的事。',['约她散步或拉伸一次','问问她疼的时候喜欢怎样被照顾','检查热水袋和暖贴还够不够']],soon:['快来了','现在准备，到时候不慌。',['热水袋和暖贴放到她手边','问她常用的止痛药还有没有','这几天少约累人的活动']],pain:['正在疼','先让她舒服，少问多做。',[]],end:['后几天','缓过来了，趁记得问一句。',['问她这次哪样最有用','在方法卡上点一下她的反馈','她愿意的话，记一笔疼痛程度']]};
+const MS={ask:['疼的时候你想有人陪、有人送东西，还是自己安静待着？我照你说的来。','我不太懂怎么帮最合适，你直接告诉我就好，不用客气。'],gift:['我想给你送热水袋和暖贴，方便的话回个“好”就行。','想喝点热的还是想吃点什么？我给你点。'],with:['我现在有空，想聊天或者只是连着麦都行。','要不要我过去陪你一会儿？不想动就说不。'],alone:['你好好休息，不用回消息。需要什么随时叫我。','今天不吵你，缓过来了跟我说一声就行。']};
+const HP={day:['离下次还早，做点长期有用的事。',['这周散步或拉伸一次','检查热水袋和暖贴还够不够','告诉对方你疼的时候希望怎样']],soon:['快来了，先把东西备好。',['热水袋和暖贴放到手边','看看常用的止痛药还有没有','这几天少排累人的事']],pain:['先让自己舒服，别硬扛。',[]],end:['缓过来了，趁记得写一笔。',['在方法卡上点一下哪样有用','记一笔这次疼几分','更新这次开始的日期']]};
+const HM={ask:['我今天疼，回消息会慢一点。'],gift:['我今天疼，方便的话帮我带个暖贴。','我今天疼，想喝点热的。'],with:['我今天疼，有空陪我说说话吗？'],alone:['我今天疼，想自己安静待着，晚点再聊。']};
+const RK='pain-role';let role=(()=>{try{return localStorage.getItem(RK)}catch(e){return null}})(),chosen=!!role,old=[];role=role||'care';const me=()=>role=='her';
+let S={},col=null,mode='wait',queue=[],ph=null,mi=0,flt='all',dl=null;
+const LK='warm-v1';let T={};
+const load=()=>{try{const o=JSON.parse(localStorage.getItem(LK))||{};S=o.s||{};T=o.t||{}}catch(e){}},lsave=()=>{try{localStorage.setItem(LK,JSON.stringify({s:S,t:T}));return 1}catch(e){return 0}};
+const say=t=>$('st').textContent=t;
+const put=(id,d)=>{if(d)S[id]=d;else delete S[id];T[id]=Date.now();if(!lsave())say('这个浏览器不让保存，关掉页面内容会丢。');draw()};
+const pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,dt=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},gap=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);
+function when(){const s=S.settings;if(!s?.last)return {p:'day',big:'暖',cap:'今天能做什么',t:'填上日期后会自动倒数。现在也可以自己选阶段。'};
+ const d=gap(dt(s.last),new Date()),n=s.cyc-d;if(d<0)return {p:'day',big:'暖',cap:'',t:'上次开始的日期在今天之后，检查一下。'};
+ if(d<3)return {p:'pain',big:d+1,cap:'第几天',t:PH.pain[1]};if(d<7)return {p:'end',big:d+1,cap:'第几天',t:PH.end[1]};
+ if(n>0)return {p:n<=3?'soon':'day',big:n,cap:'天后可能来',t:n<=3?PH.soon[1]:PH.day[1],n};
+ return {p:'soon',big:n?-n:'今',cap:n?'天，比预计晚':'天可能来',t:n?'晚几天很常见，不用追问。来了之后更新日期。':PH.soon[1],n}}
+const rate=c=>S['rate-'+c.id]?.r;
+const all=()=>[...BASE,...Object.entries(S).filter(([k])=>k.startsWith('card-')).sort((a,b)=>b[0]<a[0]?-1:1).map(([k,c])=>({...c,id:k,mine:1}))];
+const rank=c=>({good:0,bad:3}[rate(c)]??1);
+const msgs=()=>{const M=me()?HM:MS;return M[S.settings?.pref]||M.ask};
+let draw=function(){
+ const w=when(),st=S.status,fresh=st&&Date.now()-st.at<864e5,p=ph||(fresh&&st.s=='pain'?'pain':w.p);
+ $('role').innerHTML=[['care','我来照顾'],['her','我会疼']].map(([k,t])=>`<button data-r="${k}" aria-pressed="${k==role}">${t}</button>`).join('');
+ const at=st?new Date(st.at):0,tm2=st?`${at.getMonth()+1}月${at.getDate()}日${pad(at.getHours())}:${pad(at.getMinutes())}`:'',stt=st?{pain:'正在疼',ok:'缓过来了'}[st.s]:'';
+ $('tell').innerHTML=me()?`<p>${stt?`你在${tm2}记下：${stt}`:'点一下记下状态，再复制同步链接发给对方。'}</p><div class="row" style="margin-top:8px"><button data-s="pain" class="go">我正在疼</button><button data-s="ok">缓过来了</button></div>`:stt?`<p><b>她在${tm2}说：${stt}</b></p>`:'';
+ $('h2s').textContent=me()?'我的日期和喜好':'她的日期和喜好';$('lpref').textContent=me()?'我疼的时候希望':'她疼的时候希望';$('tip').textContent=me()?'复制同步链接时会一起发给对方，不想让对方知道的就不填。':'日期由她来填，或先问过她。';
+ $('pref').options[0].textContent=me()?'还没想好':'还没问过她';
+ $('big').textContent=w.big;$('cap').textContent=w.cap;$('ph').textContent=ph||p!=w.p?(me()?HP[p][0]:PH[p][1]):me()&&w.t==PH[p][1]?HP[p][0]:me()?w.t.replace('，不用追问','').replace('不用追问',''):w.t;
+ $('phs').innerHTML=Object.keys(PH).map(k=>`<button data-p="${k}" aria-pressed="${k==p}">${PH[k][0]}</button>`).join('');
+ let l=me()?HP[p][1]:PH[p][2];if(p=='pain'){l=all().filter(c=>c.wh=='pain'&&c.lv!='bad'&&c.lv!='ask'&&(c.lv=='ok'||rate(c)=='good')&&rate(c)!='bad').sort((a,b)=>rank(a)-rank(b)).slice(0,3).map(c=>c.name+(rate(c)=='good'?(me()?'，你说过有用':'，她说过有用'):c.id=='nsaid'?(me()?'，先确认自己能吃':'，先确认她能吃'):''));l.push('看一眼下面的红色提示，有就去医院')}
+ const key=iso(new Date())+p+role,tk='todo-'+role,dn=S[tk]?.key==key?S[tk].done:[];
+ $('do').innerHTML=l.map((t,i)=>`<li><label for="t${i}"><input type="checkbox" id="t${i}" data-t="${esc(t)}" data-k="${key}" ${dn.includes(t)?'checked':''}><span>${esc(t)}</span></label></li>`).join('');
+ const m=msgs();$('msg').textContent=m[mi%m.length];
+ $('fl').innerHTML=[['all','全部'],['good',me()?'我觉得有用':'她说有用'],...Object.entries(LV)].map(([k,t])=>`<button data-f="${k}" aria-pressed="${k==flt}">${t}</button>`).join('');
+ const cs=all().filter(c=>flt=='all'||(flt=='good'?rate(c)=='good':c.lv==flt)).sort((a,b)=>rank(a)-rank(b));
+ $('cards').innerHTML=cs.map(c=>`<div class="box"><span class="lv ${LV[c.lv]?c.lv:'new'}">${LV[c.lv]||LV.new}</span><h3>${esc(c.name)}</h3><p>${esc((c.txt||'').slice(0,220))}</p>${c.care?`<p class="s">${esc(c.care)}</p>`:''}${/^https:\/\//.test(c.url||'')?`<a href="${esc(c.url)}" target="_blank" rel="noopener">打开原笔记</a>`:''}<div class="row">${[['good','有用'],['mid','一般'],['bad','不喜欢']].map(([k,t])=>`<button data-id="${esc(c.id)}" data-r="${k}" aria-pressed="${rate(c)==k}">${t}</button>`).join('')}${c.mine?`<button data-del="${esc(c.id)}">删除</button>`:''}</div></div>`).join('')||'<p>这一类还没有卡片。</p>';
+ const lg=logs();$('cl').hidden=!lg.length;
+ $('logs').innerHTML=lg.map(([k,x])=>`<li><span>${esc(x.d)}</span><span><i style="width:${Math.max(3,(+x.p||0)*10)}%"></i>${+x.p||0}分${x.u?'，用了'+esc(x.u):''}${x.n?'，'+esc(x.n):''}</span><button type="button" data-dl="${esc(k)}">删除</button></li>`).join('')||'<li style="display:block" class="s">还没有记录。记两三次后，看医生时很有用。</li>';
+ $('ics').hidden=!(dl&&S.settings?.last&&w.n>0);
+};
+const logs=()=>Object.entries(S).filter(([k])=>k.startsWith('log-')).sort((a,b)=>b[1].d<a[1].d?-1:1);
+const fill=()=>{const s=S.settings;if(s&&!$('fs').contains(document.activeElement)){$('last').value=s.last||'';$('cyc').value=s.cyc||28;$('pref').value=s.pref||'ask'}};
+const copy=(t,b)=>{const o=b.textContent;navigator.clipboard.writeText(t).then(()=>b.textContent='已复制',()=>b.textContent='没能复制，请长按选取').finally(()=>setTimeout(()=>b.textContent=o,1600))};
+$('role').onclick=e=>{const b=e.target.closest('button');if(b){role=b.dataset.r;mi=0;try{localStorage.setItem(RK,role)}catch(x){}draw()}};
+$('tell').onclick=e=>{const b=e.target.closest('button');if(b){ph=null;put('status',{s:b.dataset.s,at:Date.now()})}};
+$('sum').onclick=e=>{const s=S.settings,w=when();copy([s?.last?`上次开始：${s.last}，约${s.cyc}天一次`:'',w.n>0?`预计${w.n}天后来`:'',s&&s.pref!='ask'?`疼的时候希望：${{gift:'有人送东西',with:'有人陪',alone:'自己安静待着'}[s.pref]}`:'',...['good','bad'].map(k=>{const l=all().filter(c=>rate(c)==k).map(c=>c.name);return l.length?(k=='good'?'有用：':'不喜欢：')+l.join('、'):''}),...logs().slice(0,3).map(([,x])=>`${x.d} 疼${x.p}分${x.u?'，用了'+x.u:''}`)].filter(Boolean).join('\n')||'还没有填内容',e.target)};
+$('phs').onclick=e=>{const b=e.target.closest('button');if(b){ph=b.dataset.p;draw()}};
+$('do').onchange=e=>{const i=e.target,tk='todo-'+role,o=S[tk]?.key==i.dataset.k?S[tk].done:[];put(tk,{key:i.dataset.k,done:i.checked?[...o,i.dataset.t]:o.filter(x=>x!=i.dataset.t)})};
+$('cp').onclick=e=>copy($('msg').textContent,e.target);$('nx').onclick=()=>{mi++;draw()};
+$('fs').onsubmit=e=>{e.preventDefault();const c=Math.min(45,Math.max(20,+$('cyc').value||28));$('cyc').value=c;ph=null;put('settings',{last:$('last').value,cyc:c,pref:$('pref').value});say('已保存。')};
+$('txt').oninput=()=>{const j=judge($('txt').value);$('chk').textContent=!$('txt').value.trim()?'粘贴后会按关键词提示可信度。':j.why.length?`${LV[j.lv]}：${j.why.join('；')}。`:'没认出常见方法，会标成“还没核对”，用之前先查一下或问医生。'};
+$('fa').onsubmit=e=>{e.preventDefault();const t=$('txt').value.trim(),n=$('nm').value.trim()||t.split(/[\n。！!]/)[0].slice(0,24),u=($('url').value.match(/https?:\/\/[^\s，。]+/)||[''])[0].replace(/^http:/,'https:');if(!n){$('chk').textContent='先粘贴文字，或写一句话。';return}const j=judge(n+t);put('card-'+Date.now(),{name:n,txt:t,url:u,wh:$('wh').value,lv:j.lv,care:j.why.join('；')});e.target.reset();flt='all';draw();$('chk').textContent=`已收进方法卡，标为“${LV[j.lv]}”。`};
+$('fl').onclick=e=>{const b=e.target.closest('button');if(b){flt=b.dataset.f;draw()}};
+$('cards').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.del){if(b.dataset.s){const i=b.dataset.del;if(S['rate-'+i])put('rate-'+i,null);put(i,null)}else{b.dataset.s=1;b.textContent='再点一次删除'}return}const k='rate-'+b.dataset.id;put(k,S[k]?.r==b.dataset.r?null:{r:b.dataset.r})};
+$('lp').innerHTML=Array.from({length:11},(_,i)=>`<option value="${i}" ${i==5?'selected':''}>${i}${i==0?'，不疼':i==10?'，最疼':''}</option>`).join('');$('ld').value=iso(new Date());
+$('fl2').onsubmit=e=>{e.preventDefault();put('log-'+Date.now(),{d:$('ld').value||iso(new Date()),p:+$('lp').value,u:$('lu').value.trim(),n:$('ln').value.trim()});$('lu').value=$('ln').value=''};
+$('logs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s)put(b.dataset.dl,null);else{b.dataset.s=1;b.textContent='确认删除'}};
+$('cl').onclick=e=>copy(logs().map(([,x])=>`${x.d} 疼痛${x.p}/10${x.u?'，用了'+x.u:''}${x.n?'，'+x.n:''}`).join('\n'),e.target);
+$('ics').onclick=async()=>{const s=S.settings,d=dt(s.last);d.setDate(d.getDate()+s.cyc-3);const t=new Date();if(d<t)d.setTime(new Date(t.getFullYear(),t.getMonth(),t.getDate()+1).getTime());const f=x=>iso(x).replace(/-/g,''),e2=new Date(d);e2.setDate(e2.getDate()+1);
+ const data=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//cards//CN','BEGIN:VEVENT','UID:warm-'+f(d)+'@cards','DTSTAMP:'+f(t)+'T000000Z','DTSTART;VALUE=DATE:'+f(d),'DTEND;VALUE=DATE:'+f(e2),'SUMMARY:备好暖贴','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:备好暖贴','TRIGGER:PT9H','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+ try{await dl.save({filename:'提醒.ics',data});say('如果没有弹出下载，换手机自带的浏览器再点。提醒已生成，点开文件就能加进手机日历。标题只写“备好暖贴”。')}catch(x){say('没有下载成功。')}};
+const OK=/^(settings|status|rate-[\w-]{1,40}|card-\d{1,16}|log-\d{1,16})$/;
+const str=(x,n)=>String(x??'').slice(0,n),day=x=>/^\d{4}-\d\d-\d\d$/.test(x)&&!isNaN(dt(x))?x:'';
+// 收到的内容只留认识的字段，防止坏数据
+function clean(k,d){if(!d||typeof d!='object')return null;
+ if(k=='settings')return {last:day(d.last),cyc:Math.min(45,Math.max(20,+d.cyc||28)),pref:MS[d.pref]?d.pref:'ask'};
+ if(k=='status')return ['pain','ok'].includes(d.s)&&+d.at?{s:d.s,at:+d.at}:null;
+ if(k.startsWith('rate-'))return ['good','mid','bad'].includes(d.r)?{r:d.r}:null;
+ if(k.startsWith('log-'))return day(d.d)?{d:d.d,p:Math.min(10,Math.max(0,+d.p||0)),u:str(d.u,80),n:str(d.n,120)}:null;
+ return {name:str(d.name,40),txt:str(d.txt,220),url:/^https:\/\//.test(d.url)?str(d.url,500):'',wh:PH[d.wh]?d.wh:'day',lv:LV[d.lv]?d.lv:'new',care:str(d.care,300)}}
+const b64=u=>{let s='';for(const c of u)s+=String.fromCharCode(c);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const pipe=async(u,C,f)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new C(f))).arrayBuffer());
+async function pack(){const s={},t={};for(const k in T)if(OK.test(k)){t[k]=T[k];if(S[k])s[k]=clean(k,S[k])}
+ const raw=new TextEncoder().encode(JSON.stringify({s,t,r:role}));
+ return window.CompressionStream?'z'+b64(await pipe(raw,CompressionStream,'deflate')):'r'+b64(raw)}
+async function unpack(c){let u=un64(c.slice(1));if(c[0]=='z'){if(!window.DecompressionStream)throw 0;u=await pipe(u,DecompressionStream,'deflate')}return JSON.parse(new TextDecoder().decode(u))}
+let link='',inc=null;const refresh=()=>pack().then(c=>link=location.href.split('#')[0]+'#d='+c).catch(()=>link='');
+const draw0=draw;draw=()=>{draw0();refresh()};
+$('mk').onclick=e=>{if(!Object.keys(T).length){$('mks').textContent='还没有填内容，先填一点再发。';return}copy(link,e.target);$('mks').textContent=link.length>4000?'链接比较长，如果微信里点不开，让对方用下面的粘贴框。':'粘贴到微信发给对方就行。以后有新内容，再复制一次新的链接。'};
+async function take(c){let d;try{d=await unpack(c);if(!d?.t||!d?.s)throw 0}catch(e){$('in').hidden=false;$('inn').textContent='这条链接不完整，或者这个浏览器太旧读不了。请对方重新复制，或换手机自带的浏览器打开。';$('mg').hidden=true;return}
+ inc=[];for(const k in d.t){const t=+d.t[k];if(!OK.test(k)||!t||t>Date.now()+864e5||T[k]>=t)continue;const v=d.s[k]?clean(k,d.s[k]):null;if(d.s[k]&&!v)continue;inc.push([k,v,t])}
+ if(!chosen&&(d.r=='care'||d.r=='her')){role=d.r=='care'?'her':'care';draw()}
+ $('in').hidden=false;$('mg').hidden=!inc.length;$('inn').textContent=inc.length?`有${inc.length}条新内容。`:'没有新内容，你这边已经是最新的。';$('in').scrollIntoView({block:'center'})}
+$('mg').onclick=()=>{for(const[k,v,t]of inc){if(v)S[k]=v;else delete S[k];T[k]=t}inc=null;lsave();$('in').hidden=true;ph=null;fill();draw();say('已合并对方的更新。')};
+$('nomg').onclick=()=>{$('in').hidden=true;inc=null};
+const grab=s=>s.match(/#d=([zr][\w-]+)/)?.[1];
+$('pg').onclick=()=>{const c=grab($('pc').value);if(c){take(c);$('pc').value=''}else{$('mks').textContent='没认出来，请粘贴整条链接。'}};
+const hash=()=>{const c=grab(location.hash);if(c){history.replaceState(null,'',location.pathname+location.search);take(c)}};
+dl={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/calendar'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}};
+$('where').textContent='内容只存在这台设备的浏览器里，清除浏览器数据会丢。偶尔复制一次同步链接存进微信收藏，就是备份。';
+load();fill();draw();addEventListener('hashchange',hash);hash();
+}
+</script></body></html>
